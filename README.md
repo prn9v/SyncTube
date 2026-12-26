@@ -14,12 +14,5 @@
 
 ---
 
-## 🛠️ Getting Started
-
-### ✅ Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher)  
-- [Spotify Developer Account](https://developer.spotify.com/dashboard)  
-- [MongoDB](https://www.mongodb.com/) (Optional – for storing user/session data)
 
 
