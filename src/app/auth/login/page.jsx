@@ -16,7 +16,7 @@ export default function LoginPage() {
     password: '',
   })
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
   const router = useRouter()
 
@@ -27,29 +27,29 @@ export default function LoginPage() {
     })
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault()
+  //   setLoading(true)
+  //   setError('')
 
-    try {
-      const result = await signIn('credentials', {
-        email: credentials.email,
-        password: credentials.password,
-        redirect: false,
-      })
+  //   try {
+  //     const result = await signIn('credentials', {
+  //       email: credentials.email,
+  //       password: credentials.password,
+  //       redirect: false,
+  //     })
 
-      if (result?.error) {
-        setError(result.error)
-      } else {
-        router.push('/dashboard')
-      }
-    } catch (error) {
-      setError('An error occurred. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
+  //     if (result?.error) {
+  //       setError(result.error)
+  //     } else {
+  //       router.push('/dashboard')
+  //     }
+  //   } catch (error) {
+  //     setError('An error occurred. Please try again.')
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }
 
   const handleGoogleSignIn = () => {
     signIn('google', { callbackUrl: '/dashboard' })
